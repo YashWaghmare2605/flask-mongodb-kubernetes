@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: faralpha-mongodb-pv
+  labels:
+    app: mongodb
+    project: faralpha
+spec:
+  capacity:
+    storage: 2Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  claimRef:
+    namespace: faralpha
+    name: mongodb-pvc
+  hostPath:
+    path: /data/faralpha-mongodb
+    type: DirectoryOrCreate
