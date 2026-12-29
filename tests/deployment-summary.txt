@@ -1,0 +1,25 @@
+﻿NAME                             READY   STATUS      RESTARTS   AGE
+pod/flask-app-5fc758d985-2td88   1/1     Running     0          51m
+pod/flask-app-5fc758d985-4t4sv   1/1     Running     0          51m
+pod/flask-load-generator-vzjwv   0/1     Completed   0          12m
+pod/mongodb-0                    1/1     Running     0          25m
+
+NAME                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/flask-service      NodePort    10.107.145.105   <none>        80:30080/TCP   51m
+service/mongodb-headless   ClusterIP   None             <none>        27017/TCP      60m
+service/mongodb-service    ClusterIP   10.98.160.169    <none>        27017/TCP      60m
+
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/flask-app   2/2     2            2           51m
+
+NAME                                   DESIRED   CURRENT   READY   AGE
+replicaset.apps/flask-app-5fc758d985   2         2         2       51m
+
+NAME                       READY   AGE
+statefulset.apps/mongodb   1/1     60m
+
+NAME                                            REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/flask-hpa   Deployment/flask-app   cpu: 1%/70%   2         5         2          21m
+
+NAME                             STATUS     COMPLETIONS   DURATION   AGE
+job.batch/flask-load-generator   Complete   1/1           3m3s       12m

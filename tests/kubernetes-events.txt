@@ -1,0 +1,69 @@
+﻿LAST SEEN   TYPE      REASON              OBJECT                              MESSAGE
+60m         Normal    Scheduled           pod/mongodb-0                       Successfully assigned faralpha/mongodb-0 to minikube
+25m         Normal    SuccessfulCreate    statefulset/mongodb                 Create Pod mongodb-0 in StatefulSet mongodb successful
+60m         Normal    Pulling             pod/mongodb-0                       Pulling image "mongo:8.0"
+56m         Normal    Started             pod/mongodb-0                       Container started
+56m         Normal    Created             pod/mongodb-0                       Container created
+56m         Normal    Pulled              pod/mongodb-0                       Successfully pulled image "mongo:8.0" in 4m3.307s (4m3.307s including waiting). Image size: 320804767 bytes.
+56m         Warning   Unhealthy           pod/mongodb-0                       Startup probe failed: dial tcp 10.244.0.4:27017: connect: connection refused
+51m         Normal    ScalingReplicaSet   deployment/flask-app                Scaled up replica set flask-app-5fc758d985 from 0 to 2
+51m         Normal    Pulling             pod/flask-app-5fc758d985-2td88      Pulling image "yashhh2605/flask-mongodb-app:v1.0.0"
+51m         Normal    Scheduled           pod/flask-app-5fc758d985-2td88      Successfully assigned faralpha/flask-app-5fc758d985-2td88 to minikube
+51m         Normal    SuccessfulCreate    replicaset/flask-app-5fc758d985     Created pod: flask-app-5fc758d985-4t4sv
+51m         Normal    SuccessfulCreate    replicaset/flask-app-5fc758d985     Created pod: flask-app-5fc758d985-2td88
+51m         Normal    Pulling             pod/flask-app-5fc758d985-4t4sv      Pulling image "yashhh2605/flask-mongodb-app:v1.0.0"
+51m         Normal    Scheduled           pod/flask-app-5fc758d985-4t4sv      Successfully assigned faralpha/flask-app-5fc758d985-4t4sv to minikube
+50m         Normal    Created             pod/flask-app-5fc758d985-4t4sv      Container created
+50m         Normal    Started             pod/flask-app-5fc758d985-4t4sv      Container started
+50m         Normal    Pulled              pod/flask-app-5fc758d985-4t4sv      Successfully pulled image "yashhh2605/flask-mongodb-app:v1.0.0" in 54.316s (54.316s including waiting). Image size: 49032687 bytes.
+50m         Warning   Unhealthy           pod/flask-app-5fc758d985-4t4sv      Startup probe failed: Get "http://10.244.0.5:5000/health": dial tcp 10.244.0.5:5000: connect: connection refused
+50m         Normal    Created             pod/flask-app-5fc758d985-2td88      Container created
+50m         Normal    Pulled              pod/flask-app-5fc758d985-2td88      Successfully pulled image "yashhh2605/flask-mongodb-app:v1.0.0" in 2.221s (56.537s including waiting). Image size: 49032687 bytes.
+50m         Normal    Started             pod/flask-app-5fc758d985-2td88      Container started
+25m         Normal    Killing             pod/mongodb-0                       Stopping container mongodb
+25m         Normal    Pulled              pod/mongodb-0                       Container image "mongo:8.0" already present on machine and can be accessed by the pod
+25m         Normal    Created             pod/mongodb-0                       Container created
+25m         Normal    Started             pod/mongodb-0                       Container started
+25m         Normal    Scheduled           pod/mongodb-0                       Successfully assigned faralpha/mongodb-0 to minikube
+25m         Warning   Unhealthy           pod/flask-app-5fc758d985-4t4sv      Readiness probe failed: HTTP probe failed with statuscode: 503
+25m         Warning   Unhealthy           pod/flask-app-5fc758d985-2td88      Readiness probe failed: HTTP probe failed with statuscode: 503
+12m         Normal    Scheduled           pod/flask-load-generator-vzjwv      Successfully assigned faralpha/flask-load-generator-vzjwv to minikube
+12m         Normal    SuccessfulCreate    job/flask-load-generator            Created pod: flask-load-generator-vzjwv
+12m         Normal    Started             pod/flask-load-generator-vzjwv      Container started
+12m         Normal    Pulled              pod/flask-load-generator-vzjwv      Container image "yashhh2605/flask-mongodb-app:v1.0.0" already present on machine and can be accessed by the pod
+12m         Normal    Created             pod/flask-load-generator-vzjwv      Container created
+11m         Normal    Started             pod/flask-app-5fc758d985-f8b4d      Container started
+11m         Normal    SuccessfulCreate    replicaset/flask-app-5fc758d985     Created pod: flask-app-5fc758d985-f8b4d
+11m         Normal    Scheduled           pod/flask-app-5fc758d985-f8b4d      Successfully assigned faralpha/flask-app-5fc758d985-f8b4d to minikube
+11m         Normal    Pulled              pod/flask-app-5fc758d985-f8b4d      Container image "yashhh2605/flask-mongodb-app:v1.0.0" already present on machine and can be accessed by the pod
+11m         Normal    Created             pod/flask-app-5fc758d985-f8b4d      Container created
+11m         Normal    SuccessfulRescale   horizontalpodautoscaler/flask-hpa   New size: 3; reason: cpu resource utilization (percentage of request) above target
+11m         Normal    ScalingReplicaSet   deployment/flask-app                Scaled up replica set flask-app-5fc758d985 from 2 to 3
+10m         Normal    SuccessfulCreate    replicaset/flask-app-5fc758d985     Created pod: flask-app-5fc758d985-n8qjl
+10m         Normal    Scheduled           pod/flask-app-5fc758d985-mmq7r      Successfully assigned faralpha/flask-app-5fc758d985-mmq7r to minikube
+10m         Normal    Pulled              pod/flask-app-5fc758d985-mmq7r      Container image "yashhh2605/flask-mongodb-app:v1.0.0" already present on machine and can be accessed by the pod
+10m         Normal    Created             pod/flask-app-5fc758d985-mmq7r      Container created
+10m         Normal    SuccessfulRescale   horizontalpodautoscaler/flask-hpa   New size: 5; reason: cpu resource utilization (percentage of request) above target
+10m         Normal    ScalingReplicaSet   deployment/flask-app                Scaled up replica set flask-app-5fc758d985 from 3 to 5
+10m         Normal    Scheduled           pod/flask-app-5fc758d985-n8qjl      Successfully assigned faralpha/flask-app-5fc758d985-n8qjl to minikube
+10m         Normal    Pulled              pod/flask-app-5fc758d985-n8qjl      Container image "yashhh2605/flask-mongodb-app:v1.0.0" already present on machine and can be accessed by the pod
+10m         Normal    Created             pod/flask-app-5fc758d985-n8qjl      Container created
+10m         Normal    SuccessfulCreate    replicaset/flask-app-5fc758d985     Created pod: flask-app-5fc758d985-mmq7r
+10m         Normal    Started             pod/flask-app-5fc758d985-mmq7r      Container started
+10m         Normal    Started             pod/flask-app-5fc758d985-n8qjl      Container started
+9m12s       Normal    Completed           job/flask-load-generator            Job completed
+6m52s       Normal    SuccessfulRescale   horizontalpodautoscaler/flask-hpa   New size: 4; reason: All metrics below target
+6m52s       Normal    SuccessfulDelete    replicaset/flask-app-5fc758d985     Deleted pod: flask-app-5fc758d985-n8qjl
+6m52s       Normal    ScalingReplicaSet   deployment/flask-app                Scaled down replica set flask-app-5fc758d985 from 5 to 4
+6m52s       Normal    Killing             pod/flask-app-5fc758d985-n8qjl      Stopping container flask-app
+6m51s       Warning   Unhealthy           pod/flask-app-5fc758d985-n8qjl      Readiness probe failed: Get "http://10.244.0.10:5000/ready": read tcp 10.244.0.1:56226->10.244.0.10:5000: read: connection reset by peer
+6m22s       Normal    ScalingReplicaSet   deployment/flask-app                Scaled down replica set flask-app-5fc758d985 from 4 to 3
+6m22s       Normal    SuccessfulDelete    replicaset/flask-app-5fc758d985     Deleted pod: flask-app-5fc758d985-mmq7r
+6m22s       Normal    SuccessfulRescale   horizontalpodautoscaler/flask-hpa   New size: 3; reason: All metrics below target
+6m22s       Normal    Killing             pod/flask-app-5fc758d985-mmq7r      Stopping container flask-app
+6m21s       Warning   Unhealthy           pod/flask-app-5fc758d985-mmq7r      Readiness probe failed: Get "http://10.244.0.11:5000/ready": read tcp 10.244.0.1:37428->10.244.0.11:5000: read: connection reset by peer
+5m52s       Normal    ScalingReplicaSet   deployment/flask-app                Scaled down replica set flask-app-5fc758d985 from 3 to 2
+5m52s       Normal    SuccessfulDelete    replicaset/flask-app-5fc758d985     Deleted pod: flask-app-5fc758d985-f8b4d
+5m52s       Normal    SuccessfulRescale   horizontalpodautoscaler/flask-hpa   New size: 2; reason: All metrics below target
+5m52s       Normal    Killing             pod/flask-app-5fc758d985-f8b4d      Stopping container flask-app
+5m51s       Warning   Unhealthy           pod/flask-app-5fc758d985-f8b4d      Readiness probe failed: Get "http://10.244.0.9:5000/ready": read tcp 10.244.0.1:53882->10.244.0.9:5000: read: connection reset by peer

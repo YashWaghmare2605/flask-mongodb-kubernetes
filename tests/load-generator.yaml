@@ -1,0 +1,117 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: flask-load-generator
+  namespace: faralpha
+  labels:
+    app: load-generator
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 300
+
+  template:
+    metadata:
+      labels:
+        app: load-generator
+
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+
+      containers:
+        - name: load-generator
+          image: yashhh2605/flask-mongodb-app:v1.0.0
+          imagePullPolicy: IfNotPresent
+
+          command:
+            - python
+            - -u
+            - -c
+
+          args:
+            - |
+              import time
+              import http.client
+              from concurrent.futures import ThreadPoolExecutor
+              from datetime import datetime, timezone
+
+              HOST = "flask-service"
+              PORT = 80
+              DURATION = 180
+              WORKERS = 12
+
+              start = time.monotonic()
+              deadline = start + DURATION
+
+              print("Load test started")
+              print("UTC:", datetime.now(timezone.utc))
+              print("Duration:", DURATION, "seconds")
+              print("Concurrent workers:", WORKERS)
+
+              def worker(worker_id):
+                  success = 0
+                  failed = 0
+
+                  while time.monotonic() < deadline:
+                      connection = http.client.HTTPConnection(
+                          HOST, PORT, timeout=3
+                      )
+
+                      try:
+                          connection.request("GET", "/")
+                          response = connection.getresponse()
+                          response.read()
+
+                          if response.status == 200:
+                              success += 1
+                          else:
+                              failed += 1
+
+                      except Exception as error:
+                          if failed == 0:
+                              print("Request error:", str(error))
+                          failed += 1
+                          time.sleep(0.1)
+
+                      finally:
+                          connection.close()
+
+                  return success, failed
+
+              with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+                  results = list(pool.map(worker, range(WORKERS)))
+
+              successful = sum(result[0] for result in results)
+              failed = sum(result[1] for result in results)
+              elapsed = time.monotonic() - start
+              total = successful + failed
+
+              print("Load test completed")
+              print("UTC:", datetime.now(timezone.utc))
+              print("Total requests:", total)
+              print("Successful requests:", successful)
+              print("Failed requests:", failed)
+              print("Duration:", round(elapsed, 2), "seconds")
+              print("Requests per second:", round(total / elapsed, 2))
+
+              if total:
+                  print("Success rate:", round(successful / total * 100, 2), "%")
+
+              if successful == 0:
+                  raise SystemExit(1)
+
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "64Mi"
+            limits:
+              cpu: "1000m"
+              memory: "128Mi"
+
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL

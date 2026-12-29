@@ -1,0 +1,24 @@
+﻿Load test started
+UTC: 2026-12-29 10:14:59.085549+00:00
+Duration: 180 seconds
+Concurrent workers: 12
+Request error: [Errno 99] Cannot assign requested address
+Request error: [Errno 99] Cannot assign requested address
+Request error: [Errno 99] Cannot assign requested address
+Request error: [Errno 99] Cannot assign requested address
+Request error:Request error: [Errno 99] Cannot assign requested address
+ [Errno 99] Cannot assign requested address
+Request error: [Errno 99] Cannot assign requested address
+Request error:Request error: [Errno 99] Cannot assign requested address
+ [Errno 99] Cannot assign requested address
+Request error: [Errno 99] Cannot assign requested address
+Request error:Request error: [Errno 99] Cannot assign requested address
+ [Errno 99] Cannot assign requested address
+Load test completed
+UTC: 2026-12-29 10:17:59.101585+00:00
+Total requests: 78508
+Successful requests: 78463
+Failed requests: 45
+Duration: 180.03 seconds
+Requests per second: 436.09
+Success rate: 99.94 %
